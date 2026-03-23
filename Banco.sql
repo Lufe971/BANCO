@@ -141,7 +141,7 @@ HAVING SUM(saldoActual) > 5000000;
 SELECT nombre FROM Cliente WHERE idCliente IN (SELECT idCliente FROM Cuenta);
 SELECT nombre FROM Cliente WHERE idCliente NOT IN (SELECT idCliente FROM Cuenta WHERE tipoCuenta = 'Corriente');
 SELECT nombre FROM Cliente c WHERE EXISTS (SELECT 1 FROM Persona p WHERE p.idCliente = c.idCliente);
-SELECT nombre FROM Sucursal s WHERE NOT EXISTS (SELECT 1 FROM Cuenta q WHERE q.idSucursal = s.idSucursal);
+SELECT numeroSucursal FROM Sucursal s WHERE NOT EXISTS (SELECT 1 FROM Cuenta q WHERE q.idSucursal = s.idSucursal);
 
 -- =============================================
 -- 5. VISTAS
